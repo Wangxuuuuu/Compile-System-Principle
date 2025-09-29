@@ -1,0 +1,88 @@
+
+;; Function printf (printf, funcdef_no=15, decl_uid=964, cgraph_uid=16, symbol_order=15)
+
+__attribute__((artificial, gnu_inline, always_inline))
+__attribute__((nonnull (1), format (printf, 1, 2)))
+int printf (const char * restrict __fmt)
+{
+  int _4;
+
+  <bb 2> :
+  _4 = __printf_chk (1, __fmt_2(D), __builtin_va_arg_pack ());
+  return _4;
+
+}
+
+
+
+;; Function fibonacci (fibonacci, funcdef_no=23, decl_uid=2546, cgraph_uid=24, symbol_order=23)
+
+int fibonacci (int n)
+{
+  int _1;
+  int _2;
+  int _3;
+  int _4;
+  int _5;
+  int _11;
+  int _12;
+
+  <bb 2> :
+  if (n_7(D) <= 1)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 4>; [INV]
+
+  <bb 3> :
+  _12 = n_7(D);
+  // predicted unlikely by early return (on trees) predictor.
+  goto <bb 5>; [INV]
+
+  <bb 4> :
+  _1 = n_7(D) + -1;
+  _2 = fibonacci (_1);
+  _3 = n_7(D) + -2;
+  _4 = fibonacci (_3);
+  _11 = _2 + _4;
+
+  <bb 5> :
+  # _5 = PHI <_12(3), _11(4)>
+  return _5;
+
+}
+
+
+
+;; Function main (main, funcdef_no=24, decl_uid=2548, cgraph_uid=25, symbol_order=24)
+
+int main ()
+{
+  int i;
+  int _1;
+  int _8;
+
+  <bb 2> :
+  printf ("\xe8\x87\xaa\xe5\xae\x9a\xe4\xb9\x89\xe5\xae\x8f\xe6\x96\x87\xe4\xbb\xb6\xe4\xb8\xad\xe7\x9a\x84\xe6\x95\xb0\xe5\xad\x97\xe6\x98\xaf: %d\n", 42);
+  printf ("\xe6\x96\x90\xe6\xb3\xa2\xe9\x82\xa3\xe5\xa5\x91\xe6\x95\xb0\xe5\x88\x97\xe7\x9a\x84\xe5\x89\x8d%d\xe4\xb8\xaa\xe5\x85\x83\xe7\xb4\xa0:\n", 20);
+  i_7 = 0;
+  goto <bb 4>; [INV]
+
+  <bb 3> :
+  _1 = fibonacci (i_2);
+  printf ("F(%d) = %d\n", i_2, _1);
+  i_11 = i_2 + 1;
+
+  <bb 4> :
+  # i_2 = PHI <i_7(2), i_11(3)>
+  if (i_2 <= 20)
+    goto <bb 3>; [INV]
+  else
+    goto <bb 5>; [INV]
+
+  <bb 5> :
+  _8 = 0;
+  return _8;
+
+}
+
+
